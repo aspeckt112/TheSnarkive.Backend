@@ -1,0 +1,22 @@
+# .NET build and test outputs
+[Bb]in/
+[Oo]bj/
+/artifacts/
+[Tt]est[Rr]esults/
+*.binlog
+
+# Local IDE files
+.idea/
+.vs/
+*.user
+*.suo
+
+# Local configuration (keep templates)
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# OS metadata
+.DS_Store
+Thumbs.db

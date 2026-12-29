@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "aspire": {
+      "commit": "ea868734db309b254d2aad21a2e6bc04b71f2304",
+      "computedHash": "02682b220cdadfa068597753359e47c5249ba2b800647613c7a660babc8e7765",
+      "skillPath": "skills/aspire/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

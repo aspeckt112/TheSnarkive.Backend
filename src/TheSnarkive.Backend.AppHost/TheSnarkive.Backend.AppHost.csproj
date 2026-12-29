@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>0986f247-95e7-4097-a3d2-8d89352606fc</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost"/>
+    <PackageReference Include="Aspire.Hosting.Dotnet"/>
+    <PackageReference Include="Aspire.Hosting.PostgreSQL"/>
+    <!-- Override Aspire's vulnerable transitive version (GHSA-r5w3-c3gf-w53h). -->
+    <PackageReference Include="YamlDotNet"/>
+  </ItemGroup>
+
+</Project>
