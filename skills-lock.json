@@ -6,6 +6,27 @@
       "skillPath": "skills/aspire/SKILL.md",
       "source": "github/awesome-copilot",
       "sourceType": "github"
+    },
+    "csharp-developer": {
+      "commit": "2a775921812cc1621a104c29adc2a72d0d243b9d",
+      "computedHash": "a25934b9b7efc22ce588e8ff67a60cca2c08f67f10f725e698a8c86284e14879",
+      "skillPath": "plugin/skills/csharp-developer/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    },
+    "csharp-xunit": {
+      "commit": "ea868734db309b254d2aad21a2e6bc04b71f2304",
+      "computedHash": "0b2a4fec896ffd99ee11fc47417705ad23e59575c1f67aa411abf3614743611e",
+      "skillPath": "skills/csharp-xunit/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "dotnet-backend-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "afad41d2d4878462a6d49dfc9ef7844e413f58d797ecbe9fd998b84d4e68d342",
+      "skillPath": "plugins/dotnet-contribution/skills/dotnet-backend-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
     }
   },
   "version": 2

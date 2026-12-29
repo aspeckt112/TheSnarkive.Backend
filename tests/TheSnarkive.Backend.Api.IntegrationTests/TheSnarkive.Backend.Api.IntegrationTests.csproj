@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing"/>
+    <PackageReference Include="Respawn"/>
+    <PackageReference Include="Testcontainers.PostgreSql"/>
+    <PackageReference Include="xunit.v3"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/TheSnarkive.Backend.Api/TheSnarkive.Backend.Api.csproj"/>
+    <ProjectReference Include="../../src/TheSnarkive.Backend.Database/TheSnarkive.Backend.Database.csproj"/>
+  </ItemGroup>
+</Project>

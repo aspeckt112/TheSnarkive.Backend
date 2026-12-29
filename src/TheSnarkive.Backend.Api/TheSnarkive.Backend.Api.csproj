@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <EnableRequestDelegateGenerator>true</EnableRequestDelegateGenerator>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TheSnarkive.Backend.Api.IntegrationTests"/>
+    <InternalsVisibleTo Include="TheSnarkive.Backend.Api.Tests"/>
+    <ProjectReference Include="../TheSnarkive.Backend.Database/TheSnarkive.Backend.Database.csproj"/>
+  </ItemGroup>
+</Project>

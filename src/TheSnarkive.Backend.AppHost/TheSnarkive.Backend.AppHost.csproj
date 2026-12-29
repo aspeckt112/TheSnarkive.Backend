@@ -2,8 +2,6 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
     <UserSecretsId>0986f247-95e7-4097-a3d2-8d89352606fc</UserSecretsId>
   </PropertyGroup>
 

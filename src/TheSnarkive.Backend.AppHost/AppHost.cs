@@ -1,3 +1,7 @@
+using Aspire.Hosting.Dotnet;
+
+using Microsoft.Extensions.Hosting;
+
 IDistributedApplicationBuilder builder = DistributedApplication.CreateBuilder(args);
 
 IResourceBuilder<PostgresServerResource> postgres = builder.AddPostgres("postgres", port: 5432)
@@ -11,6 +15,22 @@ IResourceBuilder<PostgresServerResource> postgres = builder.AddPostgres("postgre
         endpoint.TargetHost = "127.0.0.1";
     });
 
-postgres.AddDatabase("thesnarkive");
+IResourceBuilder<PostgresDatabaseResource> database = postgres.AddDatabase("thesnarkive");
 
-builder.Build().Run();
+IResourceBuilder<DotnetProjectResource> api = builder
+    .AddDotnetProject("api", "../TheSnarkive.Backend.Api/TheSnarkive.Backend.Api.csproj")
+    .WithHttpEndpoint()
+    .WithReference(database)
+    .WaitFor(database);
+
+if (builder.ExecutionContext.IsRunMode && builder.Environment.IsDevelopment())
+{
+    IResourceBuilder<DotnetProjectResource> migrations = builder
+        .AddDotnetProject("migrations", "../TheSnarkive.Backend.Database/TheSnarkive.Backend.Database.csproj")
+        .WithReference(database)
+        .WaitFor(database);
+
+    _ = api.WaitForCompletion(migrations);
+}
+
+await builder.Build().RunAsync();

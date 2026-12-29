@@ -1,3 +1,13 @@
+# Project instructions
+
+Before changing code, read the instructions for each affected project:
+
+- [API](src/TheSnarkive.Backend.Api/AGENTS.md): endpoints and feature services
+- [AppHost](src/TheSnarkive.Backend.AppHost/AGENTS.md): Aspire orchestration
+- [Database](src/TheSnarkive.Backend.Database/AGENTS.md): EF Core schema and migrations
+- [Unit tests](tests/TheSnarkive.Backend.Api.Tests/AGENTS.md): endpoint outcome mapping and metadata
+- [Integration tests](tests/TheSnarkive.Backend.Api.IntegrationTests/AGENTS.md): PostgreSQL-backed service and HTTP tests
+
 # Code style
 
 Follow the root `.editorconfig` in all authored text files. Keep CRLF line endings, no final newline, and no trailing whitespace. Use Rider's **Optimize Usings** (or apply the same rules manually) to keep System imports first and separate import groups; the checks below do not guarantee import ordering.

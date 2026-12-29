@@ -365,3 +365,7 @@ dotnet_diagnostic.IDE0130.severity = error
 dotnet_style_allow_multiple_blank_lines_experimental = true:silent
 dotnet_style_allow_statement_immediately_after_block_experimental = true:silent
 dotnet_style_prefer_collection_expression = when_types_loosely_match:suggestion
+
+[src/TheSnarkive.Backend.Database/Entities/*.cs]
+resharper_property_can_be_made_init_only_global_highlighting = none
+resharper_property_can_be_made_init_only_local_highlighting = none

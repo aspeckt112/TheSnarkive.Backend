@@ -1,0 +1,7 @@
+# API architecture
+
+Keep data access in the vertical slice that uses it. Data-backed endpoints inject a concrete, request-scoped feature service that uses the DbContext directly and projects reads with LINQ `Select`. Do not introduce repository interfaces, implementations, or generic repositories. Use native C# 15 `union` declarations for expected multi-case outcomes instead of generic Result wrappers. Translate the union to HTTP at the endpoint boundary and let unexpected exceptions propagate to the global ASP.NET Core ProblemDetails handler. These conventions replace conflicting repository-pattern or Result-pattern guidance from generic skills.
+
+In Minimal API handlers, use `TypedResults` and declare the concrete HTTP result type for a single response or `Results<T1, T2, ...>` for multiple responses instead of `IResult`. Wrap the return type in `Task<>` for async handlers. Use `.Produces(...)` only for response metadata that the return type does not already supply. Use ASP.NET Core's `Results<T1, T2, ...>` only at the HTTP boundary; keep native C# unions for service outcomes.
+
+See [`Features/ExampleItems`](Features/ExampleItems) for a working slice and [`Program.cs`](Program.cs) for API startup and ProblemDetails configuration.

@@ -1,6 +1,11 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/TheSnarkive.Backend.Api/TheSnarkive.Backend.Api.csproj" />
     <Project Path="src/TheSnarkive.Backend.AppHost/TheSnarkive.Backend.AppHost.csproj" />
+    <Project Path="src/TheSnarkive.Backend.Database/TheSnarkive.Backend.Database.csproj" />
   </Folder>
-  <Folder Name="/tests/" />
+  <Folder Name="/tests/">
+    <Project Path="tests/TheSnarkive.Backend.Api.IntegrationTests/TheSnarkive.Backend.Api.IntegrationTests.csproj" />
+    <Project Path="tests/TheSnarkive.Backend.Api.Tests/TheSnarkive.Backend.Api.Tests.csproj" />
+  </Folder>
 </Solution>
