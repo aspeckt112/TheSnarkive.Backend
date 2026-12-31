@@ -16,7 +16,7 @@ partial class SnarkiveDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261229220919_InitialCreate";
+    public override string LastMigrationId => "20261229230120_ReplaceExampleItemsWithRawEpisodes";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,22 +27,75 @@ partial class SnarkiveDbContextModelSnapshot : ModelSnapshot
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-        modelBuilder.Entity("TheSnarkive.Backend.Database.Entities.ExampleItem", b =>
+        modelBuilder.Entity("TheSnarkive.Backend.Database.Entities.RawEpisode", b =>
             {
-                b.Property<Guid>("Id")
-                    .HasColumnType("uuid")
+                var id = b.Property<long>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint")
                     .HasColumnName("id");
 
-                b.Property<string>("Name")
+                NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(id);
+
+                b.Property<string>("ArtworkUrl")
+                    .HasColumnType("text")
+                    .HasColumnName("artwork_url");
+
+                b.Property<string>("Description")
+                    .HasColumnType("text")
+                    .HasColumnName("description");
+
+                b.Property<long?>("DurationSeconds")
+                    .HasColumnType("bigint")
+                    .HasColumnName("duration_seconds");
+
+                b.Property<string>("EnclosureUrl")
                     .IsRequired()
-                    .HasMaxLength(120)
-                    .HasColumnType("character varying(120)")
-                    .HasColumnName("name");
+                    .HasColumnType("text")
+                    .HasColumnName("enclosure_url");
+
+                b.Property<int?>("EpisodeNumber")
+                    .HasColumnType("integer")
+                    .HasColumnName("episode_number");
+
+                b.Property<string>("EpisodeType")
+                    .HasColumnType("text")
+                    .HasColumnName("episode_type");
+
+                b.Property<string>("EpisodeUrl")
+                    .HasColumnType("text")
+                    .HasColumnName("episode_url");
+
+                b.Property<string>("FeedGuid")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("feed_guid");
+
+                b.Property<long?>("LengthBytes")
+                    .HasColumnType("bigint")
+                    .HasColumnName("length_bytes");
+
+                b.Property<string>("MediaType")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("media_type");
+
+                b.Property<DateTimeOffset>("PublishedAt")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("published_at");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("title");
 
                 b.HasKey("Id")
-                    .HasName("pk_example_items");
+                    .HasName("pk_raw_episodes");
 
-                b.ToTable("example_items", "public");
+                b.HasIndex("FeedGuid")
+                    .IsUnique()
+                    .HasDatabaseName("ux_raw_episodes_feed_guid");
+
+                b.ToTable("raw_episodes", "public");
             });
 #pragma warning restore 612, 618
     }

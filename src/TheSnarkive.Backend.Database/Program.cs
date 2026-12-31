@@ -3,8 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using TheSnarkive.Backend.Database;
 
 // The Development AppHost waits for this one-shot migrator before starting the API.
-string connectionString = Environment.GetEnvironmentVariable(DatabaseContextFactory.ConnectionVariable)
-    ?? throw new InvalidOperationException(
+string connectionString =
+    Environment.GetEnvironmentVariable(DatabaseContextFactory.ConnectionVariable) ??
+    throw new InvalidOperationException(
         $"Set {DatabaseContextFactory.ConnectionVariable} before running migrations.");
 
 using var cancellation = new CancellationTokenSource();

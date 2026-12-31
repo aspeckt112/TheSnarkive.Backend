@@ -2,7 +2,7 @@ using System.Diagnostics;
 
 namespace TheSnarkive.Backend.Api.IntegrationTests;
 
-internal sealed class NativeApiProcess(string executable, string connectionString) : IAsyncDisposable
+internal sealed class NativeApiProcess(string executable, string connectionString, string feedUrl) : IAsyncDisposable
 {
     private readonly TaskCompletionSource<Uri> _address = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private Process? _process;
@@ -16,6 +16,7 @@ internal sealed class NativeApiProcess(string executable, string connectionStrin
         };
         startInfo.Environment["ASPNETCORE_URLS"] = "http://127.0.0.1:0";
         startInfo.Environment["ConnectionStrings__thesnarkive"] = connectionString;
+        startInfo.Environment["PatreonRss__FeedUrl"] = feedUrl;
         startInfo.Environment["Logging__LogLevel__Microsoft.Hosting.Lifetime"] = "Information";
 
         var process = new Process { StartInfo = startInfo, EnableRaisingEvents = true };

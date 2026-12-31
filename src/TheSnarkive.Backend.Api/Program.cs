@@ -1,7 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 
 using TheSnarkive.Backend.Api;
-using TheSnarkive.Backend.Api.Features.ExampleItems;
+using TheSnarkive.Backend.Api.Filters;
+using TheSnarkive.Backend.Api.Features.RawEpisodes;
 using TheSnarkive.Backend.Database;
 
 WebApplicationBuilder builder = WebApplication.CreateSlimBuilder(args);
@@ -10,23 +11,26 @@ _ = builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.TypeInfoResolverChain.Insert(0, ApiJsonContext.Default));
 
 _ = builder.Services.AddProblemDetails();
+_ = builder.Services.AddValidation();
 
 _ = builder.Services.AddDbContext<SnarkiveDbContext>((provider, options) =>
 {
     IConfiguration configuration = provider.GetRequiredService<IConfiguration>();
 
-    string connectionString = configuration.GetConnectionString("thesnarkive")
-                              ?? throw new InvalidOperationException("The thesnarkive connection string is required.");
+    string connectionString =
+        configuration.GetConnectionString("thesnarkive") ??
+        throw new InvalidOperationException("The thesnarkive connection string is required.");
 
     _ = options.UseNpgsql(connectionString);
 });
 
-_ = builder.Services.AddExampleItems();
+builder.Services.AddRawEpisodes();
 
 WebApplication app = builder.Build();
 
 _ = app.UseExceptionHandler();
-app.MapExampleItems();
+_ = app.UseNoStoreHeaders();
+app.MapRawEpisodes();
 
 await app.RunAsync();
 

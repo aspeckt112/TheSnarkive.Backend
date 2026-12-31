@@ -4,4 +4,4 @@ Keep data access in the vertical slice that uses it. Data-backed endpoints injec
 
 In Minimal API handlers, use `TypedResults` and declare the concrete HTTP result type for a single response or `Results<T1, T2, ...>` for multiple responses instead of `IResult`. Wrap the return type in `Task<>` for async handlers. Use `.Produces(...)` only for response metadata that the return type does not already supply. Use ASP.NET Core's `Results<T1, T2, ...>` only at the HTTP boundary; keep native C# unions for service outcomes.
 
-See [`Features/ExampleItems`](Features/ExampleItems) for a working slice and [`Program.cs`](Program.cs) for API startup and ProblemDetails configuration.
+See [`Features/RawEpisodes`](Features/RawEpisodes) for a working slice and [`Program.cs`](Program.cs) for API startup and ProblemDetails configuration.

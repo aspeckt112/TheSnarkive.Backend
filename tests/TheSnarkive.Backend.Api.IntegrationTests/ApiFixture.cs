@@ -20,14 +20,18 @@ public sealed class ApiFixture(PostgresFixture database) : IAsyncLifetime
         string connectionString = database.ConnectionString;
         if (Environment.GetEnvironmentVariable("SNARKIVE_NATIVE_API_PATH") is { Length: > 0 } path)
         {
-            _native = new NativeApiProcess(path, connectionString);
+            _native = new NativeApiProcess(path, connectionString, FeedStub.UnusedUrl);
             _client = new HttpClient { BaseAddress = await _native.StartAsync(TestContext.Current.CancellationToken) };
         }
         else
         {
             _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
                 builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(
-                    new Dictionary<string, string?> { ["ConnectionStrings:thesnarkive"] = connectionString })));
+                    new Dictionary<string, string?>
+                    {
+                        ["ConnectionStrings:thesnarkive"] = connectionString,
+                        ["PatreonRss:FeedUrl"] = FeedStub.UnusedUrl
+                    })));
             _client = _factory.CreateClient();
         }
     }
